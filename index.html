@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pose Coach</title>
+<meta name="description" content="Guided yoga, strength and stretching practice with a camera posture coach, voice trainer, streaks and rewards.">
+<meta name="theme-color" content="#34214f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- TODAY -->
+  <section id="v-home" class="view">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p id="greet" class="muted-on-dark">Good morning</p>
+          <h1>Today's practice</h1>
+        </div>
+        <button class="icon-btn on-dark" id="btn-settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-fig" id="home-fig"></div>
+        <div class="hero-side">
+          <div class="streak"><svg viewBox="0 0 24 24" class="flame"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 0 2 1 3 2 3 0-3-1-6 .5-9Z"/></svg><div><b id="streak-n">0</b><span>day streak</span></div></div>
+          <div class="week" id="week"></div>
+          <p class="goal-line" id="goal-line"></p>
+          <div class="lvl"><div class="lvl-row"><span id="lvl-name">Level 1</span><span id="lvl-xp"></span></div><div class="bar"><i id="lvl-bar"></i></div></div>
+        </div>
+      </div>
+    </header>
+    <div class="band">
+      <div class="plan-head">
+        <div><h2 id="plan-title">Your routine</h2><p class="muted" id="plan-meta"></p></div>
+        <button class="btn primary big" id="btn-start"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></svg>Start practice</button>
+      </div>
+      <ul class="notes" id="plan-notes"></ul>
+      <ol class="steps" id="plan-steps"></ol>
+      <div class="cam-toggle">
+        <label class="switch"><input type="checkbox" id="home-cam"><span></span></label>
+        <div><b>Camera posture coach</b><p class="muted small">Prop your phone up 2–3 metres away so your whole body is in view. Video never leaves your device.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="v-library" class="view" hidden>
+    <div class="band"><h1>Pose library</h1><p class="muted">Tap a pose to see it move, then practise it on its own.</p>
+      <div class="chips" id="lib-filter"></div>
+      <div class="lib" id="lib"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="v-progress" class="view" hidden>
+    <div class="band">
+      <h1 id="prog-title">Your progress</h1>
+      <div class="stats" id="stats"></div>
+      <h2>Last 5 weeks</h2>
+      <div class="cal-wrap"><div class="cal" id="cal"></div></div>
+      <h2>Minutes per day</h2>
+      <div class="mins" id="mins"></div>
+      <h2>Form score trend</h2>
+      <svg id="trend" class="trend" height="160"></svg>
+      <h2>Pose mastery</h2>
+      <div id="mastery" class="mastery"></div>
+    </div>
+  </section>
+
+  <!-- REWARDS -->
+  <section id="v-rewards" class="view" hidden>
+    <div class="band">
+      <div class="lvl-card"><div class="lvl-badge" id="rw-lvl">1</div><div><h1 id="rw-title">Seedling</h1><p class="muted" id="rw-xp"></p><div class="bar"><i id="rw-bar"></i></div></div></div>
+      <h2>Badges</h2>
+      <div class="badges" id="badges"></div>
+      <h2>How to earn points</h2>
+      <ul class="earn"><li><b>20</b> for every session</li><li><b>5</b> for each pose you complete</li><li><b>up to 20</b> for good form (camera on)</li><li><b>5 × streak days</b> bonus, up to 35, on your first session of the day</li><li><b>15</b> for finishing the whole routine</li></ul>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="v-settings" class="view" hidden>
+    <div class="band narrow">
+      <button class="link" id="back-home">← Back</button>
+      <h1>Settings</h1>
+      <label class="field">Your name<input id="set-name" type="text" autocomplete="given-name" placeholder="Optional"></label>
+      <label class="field">Trainer voice<select id="set-voice"></select></label>
+      <div class="row"><button class="btn" id="test-voice">Test voice</button><span class="muted small" id="voice-note"></span></div>
+      <label class="field">Speaking speed <input id="set-rate" type="range" min="0.75" max="1.2" step="0.05"></label>
+      <label class="field">Weekly goal (days)<input id="set-goal" type="number" min="1" max="7" inputmode="numeric"></label>
+      <div class="cam-toggle"><label class="switch"><input type="checkbox" id="set-cam"><span></span></label><div><b>Use camera posture coach</b></div></div>
+      <div class="cam-toggle"><label class="switch"><input type="checkbox" id="set-wait"><span></span></label><div><b>Start the timer when I'm in position</b><p class="muted small">With the camera on, the timer waits (up to 12 seconds) until it sees you in the pose.</p></div></div>
+      <h2>Your data</h2>
+      <p class="muted small">Everything is stored only in this browser on this device.</p>
+      <div class="row"><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label></div>
+      <div class="row" id="reset-row"><button class="btn danger" id="reset">Reset all progress</button></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-7 8h14v2h-5v8h-2v-4h-0v4h-2v-8H5Z"/></svg>Today</button>
+  <button data-v="library"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4Zm9 0h7v7h-7ZM4 13h7v7H4Zm9 0h7v7h-7Z"/></svg>Poses</button>
+  <button data-v="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10Zm6.5 0V4h3v16ZM17 20v-7h3v7Z"/></svg>Progress</button>
+  <button data-v="rewards"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8Z"/></svg>Rewards</button>
+</nav>
+
+<!-- PRACTICE OVERLAY -->
+<div id="practice" class="practice" hidden>
+  <div class="p-top">
+    <button class="icon-btn" id="p-close" aria-label="End session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="p-prog"><span id="p-phase">Warm-up</span><div class="bar thin"><i id="p-bar"></i></div></div>
+    <button class="icon-btn" id="p-mute" aria-label="Mute voice"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path id="p-wave" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="cam" id="cam-box" hidden>
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="cam-msg" id="cam-msg"></div>
+    </div>
+    <div class="demo" id="demo"><div id="p-fig"></div></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-info">
+      <p class="p-next" id="p-label">Get ready</p>
+      <h2 id="p-name">Mountain Pose</h2>
+      <p class="p-tip" id="p-tip" aria-live="polite"></p>
+    </div>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ring"/></svg>
+      <div class="ring-txt"><b id="p-time">0</b><span id="p-unit">sec</span></div>
+    </div>
+    <div class="form-meter" id="form-meter" hidden><span>Form</span><div class="bar"><i id="form-bar"></i></div><b id="form-val">–</b></div>
+    <div class="p-ctl">
+      <button class="btn ghost" id="p-prev" aria-label="Previous pose"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+      <button class="btn primary round" id="p-pause" aria-label="Pause"><svg viewBox="0 0 24 24" id="p-pause-ico"><path d="M7 5h4v14H7Zm6 0h4v14h-4Z"/></svg></button>
+      <button class="btn ghost" id="p-skip" aria-label="Skip pose"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div id="summary" class="summary" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="sum-card">
+    <h1 id="sum-title">Session complete</h1>
+    <p class="muted" id="sum-sub"></p>
+    <div class="sum-points"><b id="sum-pts">0</b><span>points earned</span></div>
+    <ul class="sum-break" id="sum-break"></ul>
+    <div id="sum-badges" class="sum-badges"></div>
+    <div id="sum-poses" class="sum-poses"></div>
+    <h2>How did that feel?</h2>
+    <p class="muted small">I'll adjust your next routine.</p>
+    <div class="feel" id="feel"><button class="btn" data-f="hard">Too hard</button><button class="btn" data-f="right">Just right</button><button class="btn" data-f="easy">Too easy</button></div>
+    <button class="btn primary big wide" id="sum-done">Done</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
